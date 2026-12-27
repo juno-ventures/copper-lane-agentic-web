@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "copper_lane_tool_library"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "./bridge-actions.js"
+  }
+}
