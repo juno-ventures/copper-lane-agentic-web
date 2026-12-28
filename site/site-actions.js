@@ -133,7 +133,7 @@ class SiteActions {
   static readStateAction() {
     return {
       name: "get_library_state",
-      description: "Read the tools (beds, user limit, rates, amenities, access, safety briefing), extras, fees, loan limits, arrival times, cancellation fees, today's date, the home page's facts (contact, payment, changing a loan, tours, getting here, demo note) and the page's state: the loan in the loan form with its total, the last search on the page, the latest loan made in this tab and the loan Manage my loan shows. It does not show other users' loans or which tools are free. Work out dates from today's date here. Call it again in each turn that needs it: the visitor can also use the page.",
+      description: "Read the tools (key specs, user limit, rates, amenities, access, safety briefing), extras, fees, loan limits, arrival times, cancellation fees, today's date, the home page's facts (contact, payment, changing a loan, repair help nearby, getting here, demo note) and the page's state: the loan in the loan form with its total, the last search on the page, the latest loan made in this tab and the loan Manage my loan shows. It does not show other users' loans or which tools are free. Work out dates from today's date here. Call it again in each turn that needs it: the visitor can also use the page.",
       effect: "read",
       inputSchema: {
         type: "object",
@@ -161,7 +161,7 @@ class SiteActions {
   static readPoliciesAction() {
     return {
       name: "get_library_policies",
-      description: "Read the library policies page: pick-up and return, length of loan, cancellation and changes, fees and payment, safety briefing, quiet hours, children and who counts as a user, and accessibility. Returns each section's text, table rows and links. When children come, call it with your first read: it says who counts as a user.",
+      description: "Read the library policies page: pick-up and return, length of loan, cancellation and changes, fees and payment, safety briefing, returns and condition, who can borrow and who counts as a user, and accessibility. Returns each section's text, table rows and links. When children come, call it with your first read: it says who counts as a user.",
       effect: "read",
       inputSchema: {
         type: "object",

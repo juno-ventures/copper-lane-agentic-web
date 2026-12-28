@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 225" role="img" aria-labelledby="fs-t">
+  <title id="fs-t">Belt floor sander with dust bag and handle</title>
+  <defs>
+    <pattern id="fs-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M20 0H0v20" fill="none" stroke="#1B1E21" stroke-opacity=".07" stroke-width="1"/>
+    </pattern>
+    <pattern id="fs-major" width="100" height="100" patternUnits="userSpaceOnUse">
+      <path d="M100 0H0v100" fill="none" stroke="#1B1E21" stroke-opacity=".09" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="400" height="225" fill="#F3ECE0"/>
+  <rect width="400" height="225" fill="url(#fs-grid)"/>
+  <rect width="400" height="225" fill="url(#fs-major)"/>
+  <path d="M14 14h14M14 14v14M386 14h-14M386 14v14M14 211h14M14 211v-14M386 211h-14M386 211v-14" stroke="#B85A2B" stroke-opacity=".55" stroke-width="1.5" fill="none"/>
+  <ellipse cx="200" cy="196" rx="150" ry="9" fill="#1B1E21" opacity=".10"/>
+  <path d="M40 190h320" stroke="#1B1E21" stroke-opacity=".35" stroke-width="1.5"/>
+  <!-- floor boards -->
+  <path d="M36 190h330M60 182h40M150 184h60M262 182h70" stroke="#1B1E21" stroke-opacity=".18" stroke-width="1.5"/>
+  <!-- handle -->
+  <path d="M214 112L292 40" stroke="#1B1E21" stroke-width="8" stroke-linecap="round"/>
+  <path d="M214 112L292 40" stroke="#B85A2B" stroke-width="4" stroke-linecap="round"/>
+  <path d="M284 34l22 18" stroke="#1B1E21" stroke-width="9" stroke-linecap="round"/>
+  <path d="M284 34l22 18" stroke="#D19A3E" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- lever -->
+  <path d="M296 50l-14-4" stroke="#1B1E21" stroke-width="3" stroke-linecap="round"/>
+  <!-- dust bag -->
+  <path d="M236 78c26-16 62-8 70 16 8 22-6 44-30 46-22 2-40-12-42-32z" fill="#E7DCCB" stroke="#1B1E21" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M250 92c14-6 30-4 38 6M248 112c14 4 30 4 42-2" fill="none" stroke="#1B1E21" stroke-opacity=".3" stroke-width="1.5"/>
+  <path d="M236 80l-14 16" stroke="#1B1E21" stroke-width="6" stroke-linecap="round"/>
+  <!-- dust tube -->
+  <path d="M222 100c-8-14-2-26 12-26" fill="none" stroke="#3A3F44" stroke-width="7" stroke-linecap="round"/>
+  <!-- motor housing -->
+  <path d="M176 84h52a10 10 0 0 1 10 10v30h-72V94a10 10 0 0 1 10-10z" fill="#B85A2B" stroke="#1B1E21" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M186 94v20M196 94v20M206 94v20M216 94v20" stroke="#1B1E21" stroke-opacity=".4" stroke-width="2"/>
+  <circle cx="232" cy="92" r="4" fill="#245C45" stroke="#1B1E21" stroke-width="1.5"/>
+  <!-- drum housing -->
+  <path d="M118 124h128v34a8 8 0 0 1-8 8H126a8 8 0 0 1-8-8z" fill="#D9CBB6" stroke="#1B1E21" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M126 134h112" stroke="#1B1E21" stroke-opacity=".3" stroke-width="1.5"/>
+  <!-- drum with belt -->
+  <rect x="124" y="160" width="116" height="26" rx="13" fill="#8A6A3E" stroke="#1B1E21" stroke-width="2.5"/>
+  <path d="M140 162l-6 22M156 162l-6 22M172 162l-6 22M188 162l-6 22M204 162l-6 22M220 162l-6 22" stroke="#D19A3E" stroke-opacity=".8" stroke-width="2"/>
+  <!-- side wheel -->
+  <circle cx="112" cy="170" r="11" fill="#3A3F44" stroke="#1B1E21" stroke-width="2.5"/>
+  <circle cx="112" cy="170" r="4" fill="#D19A3E" stroke="#1B1E21" stroke-width="1.5"/>
+  <!-- edging attachment -->
+  <path d="M246 140h22v22h-22" fill="#C9CDD1" stroke="#1B1E21" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- cord -->
+  <path d="M300 44c20 4 16 26 34 24s18-18 30-14" fill="none" stroke="#1B1E21" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

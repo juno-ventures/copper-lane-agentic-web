@@ -2,6 +2,7 @@
 // function the assistant and other agent sites use, so the page needs no LLM key.
 import { App } from "./app.js";
 import { JobMatcher } from "./job-matcher.js";
+import { PriceCalculator } from "./price-calculator.js";
 
 export class JobMatcherPanel {
   /**
@@ -82,11 +83,18 @@ export class JobMatcherPanel {
       const why = doc.createElement("p");
       why.textContent = `For: ${match.forJob.toLowerCase()}. ${match.tip}`;
       li.append(h, why);
+      if (typeof match.dailyRateCents === "number") {
+        const price = doc.createElement("p");
+        price.className = "job-price";
+        price.textContent = `${PriceCalculator.money(match.dailyRateCents)} per day`;
+        li.append(price);
+      }
       if (result.availabilityChecked) {
         const free = doc.createElement("p");
+        free.className = match.free ? "job-availability is-available" : "job-availability is-unavailable";
         free.textContent = match.free
-          ? `Free from ${result.checkIn} to ${result.checkOut}.`
-          : `Not free from ${result.checkIn} to ${result.checkOut} for ${result.guests} users.`;
+          ? `Available from ${result.checkIn} to ${result.checkOut}.`
+          : `Not available from ${result.checkIn} to ${result.checkOut} for ${result.guests} users.`;
         li.append(free);
       }
       list.append(li);

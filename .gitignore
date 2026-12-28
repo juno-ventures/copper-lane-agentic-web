@@ -1,0 +1,11 @@
+# Local scratch and design drafts, not part of the published entry
+retheme*.py
+fix_*.py
+patch_*.py
+probe.py
+cdp_drive.mjs
+retheme-rules.json
+site-broken-retheme/
+design-handoff/
+submission-assets/tmp-*.png
+.DS_Store

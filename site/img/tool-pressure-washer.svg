@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 225" role="img" aria-labelledby="pw-t">
+  <title id="pw-t">Electric pressure washer on wheels with hose and spray lance</title>
+  <defs>
+    <pattern id="pw-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M20 0H0v20" fill="none" stroke="#1B1E21" stroke-opacity=".07" stroke-width="1"/>
+    </pattern>
+    <pattern id="pw-major" width="100" height="100" patternUnits="userSpaceOnUse">
+      <path d="M100 0H0v100" fill="none" stroke="#1B1E21" stroke-opacity=".09" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="400" height="225" fill="#F3ECE0"/>
+  <rect width="400" height="225" fill="url(#pw-grid)"/>
+  <rect width="400" height="225" fill="url(#pw-major)"/>
+  <path d="M14 14h14M14 14v14M386 14h-14M386 14v14M14 211h14M14 211v-14M386 211h-14M386 211v-14" stroke="#B85A2B" stroke-opacity=".55" stroke-width="1.5" fill="none"/>
+  <ellipse cx="200" cy="196" rx="150" ry="9" fill="#1B1E21" opacity=".10"/>
+  <path d="M40 190h320" stroke="#1B1E21" stroke-opacity=".35" stroke-width="1.5"/>
+  <!-- hose from tap side -->
+  <path d="M40 176c10-22 30-10 34-26" fill="none" stroke="#245C45" stroke-width="4" stroke-linecap="round"/>
+  <rect x="66" y="140" width="14" height="12" rx="2" fill="#D19A3E" stroke="#1B1E21" stroke-width="2"/>
+  <!-- wheels -->
+  <circle cx="118" cy="172" r="18" fill="#3A3F44" stroke="#1B1E21" stroke-width="2.5"/>
+  <circle cx="118" cy="172" r="7" fill="#D19A3E" stroke="#1B1E21" stroke-width="2"/>
+  <circle cx="196" cy="172" r="18" fill="#3A3F44" stroke="#1B1E21" stroke-width="2.5"/>
+  <circle cx="196" cy="172" r="7" fill="#D19A3E" stroke="#1B1E21" stroke-width="2"/>
+  <!-- frame -->
+  <path d="M104 156h108l8-70" stroke="#1B1E21" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- body -->
+  <rect x="112" y="84" width="92" height="72" rx="12" fill="#B85A2B" stroke="#1B1E21" stroke-width="2.5"/>
+  <rect x="122" y="94" width="72" height="26" rx="5" fill="#F7F3EC" stroke="#1B1E21" stroke-width="2"/>
+  <path d="M130 107h20" stroke="#B85A2B" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="182" cy="107" r="6" fill="#245C45" stroke="#1B1E21" stroke-width="1.5"/>
+  <path d="M124 132h68M124 142h48" stroke="#1B1E21" stroke-opacity=".45" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- handle -->
+  <path d="M214 88l8-44h34" fill="none" stroke="#1B1E21" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="244" y="38" width="26" height="12" rx="6" fill="#D19A3E" stroke="#1B1E21" stroke-width="2"/>
+  <!-- hose reel on side -->
+  <circle cx="160" cy="70" r="16" fill="#E7DCCB" stroke="#1B1E21" stroke-width="2.5"/>
+  <circle cx="160" cy="70" r="9" fill="none" stroke="#3A3F44" stroke-width="3"/>
+  <circle cx="160" cy="70" r="3" fill="#1B1E21"/>
+  <!-- high pressure hose to lance -->
+  <path d="M204 140c40 10 30 44 70 36s30-40 52-58" fill="none" stroke="#3A3F44" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- spray lance -->
+  <g transform="rotate(-38 320 110)">
+    <rect x="292" y="104" width="30" height="16" rx="5" fill="#D19A3E" stroke="#1B1E21" stroke-width="2.5"/>
+    <path d="M300 120v16c0 6 10 6 10 0" fill="none" stroke="#1B1E21" stroke-width="3"/>
+    <rect x="322" y="108" width="40" height="8" rx="2" fill="#C9CDD1" stroke="#1B1E21" stroke-width="2"/>
+    <rect x="360" y="105" width="10" height="14" rx="2" fill="#B85A2B" stroke="#1B1E21" stroke-width="2"/>
+  </g>
+  <!-- spray fan -->
+  <path d="M366 70l22-18M368 74l26-8M368 80l26 4" stroke="#5E8C8A" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M362 76l6-2" stroke="#1B1E21" stroke-width="3" stroke-linecap="round"/>
+  <!-- power cord -->
+  <path d="M112 120c-24 4-20 30-44 28" fill="none" stroke="#1B1E21" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

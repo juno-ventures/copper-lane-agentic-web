@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 225" role="img" aria-labelledby="saw-t">
+  <title id="saw-t">Wet tile saw with diamond blade and water tray</title>
+  <defs>
+    <pattern id="saw-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M20 0H0v20" fill="none" stroke="#1B1E21" stroke-opacity=".07" stroke-width="1"/>
+    </pattern>
+    <pattern id="saw-major" width="100" height="100" patternUnits="userSpaceOnUse">
+      <path d="M100 0H0v100" fill="none" stroke="#1B1E21" stroke-opacity=".09" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="400" height="225" fill="#F3ECE0"/>
+  <rect width="400" height="225" fill="url(#saw-grid)"/>
+  <rect width="400" height="225" fill="url(#saw-major)"/>
+  <path d="M14 14h14M14 14v14M386 14h-14M386 14v14M14 211h14M14 211v-14M386 211h-14M386 211v-14" stroke="#B85A2B" stroke-opacity=".55" stroke-width="1.5" fill="none"/>
+  <ellipse cx="200" cy="196" rx="150" ry="9" fill="#1B1E21" opacity=".10"/>
+  <path d="M40 190h320" stroke="#1B1E21" stroke-opacity=".35" stroke-width="1.5"/>
+  <!-- water tray -->
+  <path d="M62 150h276l-10 34H72z" fill="#D9CBB6" stroke="#1B1E21" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M74 160h252l-4 14H78z" fill="#BFD3D1" stroke="#1B1E21" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M92 167c10-3 20-3 30 0s20 3 30 0M250 167c10-3 20-3 30 0" fill="none" stroke="#FFFFFF" stroke-opacity=".8" stroke-width="2" stroke-linecap="round"/>
+  <!-- legs -->
+  <path d="M84 184l-8 12M316 184l8 12" stroke="#1B1E21" stroke-width="5" stroke-linecap="round"/>
+  <!-- sliding table -->
+  <rect x="78" y="136" width="150" height="14" rx="3" fill="#E7DCCB" stroke="#1B1E21" stroke-width="2.5"/>
+  <path d="M90 143h126" stroke="#1B1E21" stroke-opacity=".35" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <!-- tile on table -->
+  <path d="M104 118h92v18h-92z" fill="#F7F3EC" stroke="#1B1E21" stroke-width="2"/>
+  <path d="M150 118v18" stroke="#B85A2B" stroke-width="1.5" stroke-dasharray="3 3"/>
+  <path d="M112 124h30M112 130h22" stroke="#1B1E21" stroke-opacity=".25" stroke-width="1.5"/>
+  <!-- fence rail -->
+  <rect x="70" y="132" width="8" height="22" rx="2" fill="#B85A2B" stroke="#1B1E21" stroke-width="2"/>
+  <!-- blade arm column -->
+  <path d="M300 150V70" stroke="#1B1E21" stroke-width="9" stroke-linecap="round"/>
+  <path d="M300 72H214" stroke="#1B1E21" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="300" cy="72" r="7" fill="#D19A3E" stroke="#1B1E21" stroke-width="2.5"/>
+  <!-- motor -->
+  <rect x="222" y="52" width="62" height="30" rx="8" fill="#B85A2B" stroke="#1B1E21" stroke-width="2.5"/>
+  <path d="M232 58v18M242 58v18M252 58v18M262 58v18" stroke="#1B1E21" stroke-opacity=".45" stroke-width="2"/>
+  <rect x="284" y="58" width="12" height="18" rx="3" fill="#3A3F44" stroke="#1B1E21" stroke-width="2"/>
+  <!-- blade guard -->
+  <path d="M176 104a34 34 0 0 1 68 0l-8 0a26 26 0 0 0-52 0z" fill="#D19A3E" stroke="#1B1E21" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- diamond blade -->
+  <circle cx="210" cy="108" r="40" fill="#C9CDD1" stroke="#1B1E21" stroke-width="2.5"/>
+  <circle cx="210" cy="108" r="33" fill="none" stroke="#1B1E21" stroke-opacity=".3" stroke-width="1.5" stroke-dasharray="3 5"/>
+  <circle cx="210" cy="108" r="9" fill="#D19A3E" stroke="#1B1E21" stroke-width="2.5"/>
+  <circle cx="210" cy="108" r="3" fill="#1B1E21"/>
+  <path d="M210 70v8M210 138v8M172 108h8M240 108h8" stroke="#1B1E21" stroke-width="2"/>
+  <!-- water feed tube -->
+  <path d="M236 80c14 6 16 16 10 26" fill="none" stroke="#B85A2B" stroke-width="3" stroke-linecap="round"/>
+  <path d="M244 110l-2 8" stroke="#5E8C8A" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- power cord -->
+  <path d="M296 66c22-4 30 10 24 22s8 18 26 14" fill="none" stroke="#1B1E21" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

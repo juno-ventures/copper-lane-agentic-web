@@ -120,3 +120,38 @@ test("the published assistant lists no localhost partner networks, only the live
   assert.deepEqual(manifest.allowed_peers, ["https://juno-ventures.github.io"]);
   assert.doesNotMatch(html, /example\.com\/">/, "A partner link on the page points at an example domain.");
 });
+
+test("synonyms and small typos still find the right tool", () => {
+  const cases = {
+    "regrout the bathroom": "harbor-view",
+    "lay cermaic tiles": "harbor-view",
+    "clean the decking": "lantern",
+    "fix the roof": "garden",
+    "sand the hardwood floor": "net-loft",
+    "refinish the parqet": "net-loft",
+  };
+  for (const [job, toolId] of Object.entries(cases)) {
+    const result = JobMatcher.match({ job });
+    assert.equal(result.ok, true, JSON.stringify(result));
+    assert.equal(result.matches[0]?.toolId, toolId, job);
+  }
+});
+
+test("a job with no match suggests the four tools the library lends", () => {
+  const result = JobMatcher.match({ job: "tune a piano" });
+  assert.deepEqual(result.matches, []);
+  assert.equal(result.suggestions.length, 4);
+  const names = result.suggestions.flatMap((s) => s.tools);
+  for (const name of ["Wet Tile Saw", "Pressure Washer", "Extension Ladder", "Floor Sander"]) {
+    assert.ok(names.includes(name), name);
+    assert.match(result.note, new RegExp(name.toLowerCase()));
+  }
+});
+
+test("the federation demo window, 12 to 14 days ahead, finds the Wet Tile Saw free", () => {
+  const day = (n) => Calendar.addDays(Calendar.today(), n);
+  const result = JobMatcher.match({ job: "lay patio tiles", checkIn: day(12), checkOut: day(14), guests: 2 }, search);
+  assert.equal(result.ok, true, JSON.stringify(result));
+  assert.equal(result.matches[0].toolId, "harbor-view");
+  assert.equal(result.matches[0].free, true);
+});
