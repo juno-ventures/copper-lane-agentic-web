@@ -22,13 +22,11 @@ import { trustedHtml } from "../runtime/trusted-types.js";
  */
 class BridgeActions {
   /**
-   * The sites allowed to call these actions: the tour site and the pizza site, as exact
-   * origins. These reads show only public facts, so "*" would also be allowed, but it
-   * would share them with every site on the web.
+   * The sites allowed to call these actions. These reads show only public facts,
+   * so "*" shares them with any agentic site, such as a repair cafe.
    */
   static CALLERS = [
-    "http://localhost:8081",
-    "http://[::1]:8083",
+    "*",
   ];
 
   /**
