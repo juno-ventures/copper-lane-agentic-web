@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "networks": {
+    "copper_lane_tool_library": {
+      "copper_lane_repair_cafe": "https://juno-ventures.github.io/copper-lane-repair-cafe/copper_lane_repair_cafe"
+    }
+  }
+}
