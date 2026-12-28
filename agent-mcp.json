@@ -1,7 +1,0 @@
-{
-  "protocol": "nsdeploy-agent-mcp/v1",
-  "network": "copper_lane_tool_library",
-  "front_man": "copper_lane_assistant",
-  "available": false,
-  "reason": "This is a static bundle; a public MCP facade requires an application host."
-}
