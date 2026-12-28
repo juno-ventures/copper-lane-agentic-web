@@ -556,6 +556,185 @@ export function startStudio(doc) {
   startHero(doc);
   startBench(doc);
   startCalculator(doc);
+  startViews(doc);
+}
+
+
+/* Three focused views on one page: Automation (default), Tools and Bench, Book and Manage.
+   Views are switched by toggling the .is-view-hidden class only, so every node stays in
+   the DOM and in-memory loans, forms and assistant hooks are untouched. */
+export const VIEW_NAMES = ["automation", "tools", "book"];
+
+/** Which view owns each in-page anchor. */
+export const VIEW_FOR_ANCHOR = {
+  automation: "automation",
+  "job-matcher": "automation",
+  federation: "automation",
+  assistant: "automation",
+  "studio-hero-figure": "automation",
+  "tools-chapter": "tools",
+  tools: "tools",
+  "blueprint-bench": "tools",
+  around: "tools",
+  "book-section": "book",
+  "loan-calculator": "book",
+  availability: "book",
+  loan: "book",
+  manage: "book",
+};
+
+/** Anchors that name a whole view, so switching scrolls to the top of the page. */
+const VIEW_ROOTS = new Set(["automation", "tools-chapter", "tools", "book-section"]);
+
+export function startViews(doc) {
+  const body = doc.body;
+  const win = doc.defaultView;
+  if (!body || !win || typeof doc.querySelectorAll !== "function") return null;
+  const panels = [...doc.querySelectorAll(".view-panel[data-view]")];
+  const tabs = [...doc.querySelectorAll('.view-bar [role="tab"][data-view-target]')];
+  if (!panels.length || !tabs.length) return null;
+  const navLinks = [...doc.querySelectorAll("header nav a[data-view-link]")];
+  const main = doc.querySelector("main");
+  const reduceMotion = typeof win.matchMedia === "function" && win.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const behavior = reduceMotion ? "auto" : "smooth";
+  let current = null;
+
+  const showView = (view) => {
+    if (!VIEW_NAMES.includes(view)) view = "automation";
+    current = view;
+    for (const panel of panels) {
+      panel.classList.toggle("is-view-hidden", panel.getAttribute("data-view") !== view);
+    }
+    for (const tab of tabs) {
+      const on = tab.getAttribute("data-view-target") === view;
+      tab.setAttribute("aria-selected", String(on));
+      tab.setAttribute("tabindex", on ? "0" : "-1");
+    }
+    for (const link of navLinks) {
+      if (link.getAttribute("data-view-link") === view) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    }
+    body.setAttribute("data-active-view", view);
+    return view;
+  };
+
+  const scrollTop = () => win.scrollTo({ top: 0, left: 0, behavior });
+
+  const scrollToAnchor = (id) => {
+    const target = doc.getElementById(id);
+    if (!target || VIEW_ROOTS.has(id)) {
+      scrollTop();
+      return;
+    }
+    target.scrollIntoView({ behavior, block: "start" });
+  };
+
+  const setHash = (id) => {
+    if (!id || !win.history || typeof win.history.replaceState !== "function") return;
+    try {
+      win.history.replaceState(null, "", win.location.pathname + win.location.search + "#" + id);
+    } catch {}
+  };
+
+  /** Open the view that owns an anchor, then scroll to it. */
+  const openAnchor = (id, { updateHash = false } = {}) => {
+    const view = VIEW_FOR_ANCHOR[id];
+    if (!view) return false;
+    showView(view);
+    if (updateHash) setHash(id);
+    // Wait one frame so the newly shown view has its layout before scrolling.
+    win.requestAnimationFrame(() => scrollToAnchor(id));
+    return true;
+  };
+
+  const openView = (view, { updateHash = true } = {}) => {
+    showView(view);
+    if (updateHash) setHash(view === "tools" ? "tools-chapter" : view === "book" ? "book-section" : "automation");
+    scrollTop();
+  };
+
+  const hashId = () => {
+    const raw = win.location.hash.replace(/^#/, "");
+    try { return decodeURIComponent(raw); } catch { return raw; }
+  };
+
+  const fromHash = () => {
+    const id = hashId();
+    if (id && VIEW_FOR_ANCHOR[id]) openAnchor(id);
+    else if (!id) showView("automation");
+  };
+
+  body.classList.add("has-view-tabs");
+  showView("automation");
+  if (hashId()) fromHash();
+
+  for (const tab of tabs) {
+    tab.addEventListener("click", () => openView(tab.getAttribute("data-view-target")));
+  }
+  const tablist = doc.querySelector(".view-bar");
+  if (tablist) {
+    tablist.addEventListener("keydown", (event) => {
+      const index = tabs.indexOf(doc.activeElement);
+      if (index < 0) return;
+      let next = null;
+      if (event.key === "ArrowRight") next = (index + 1) % tabs.length;
+      else if (event.key === "ArrowLeft") next = (index - 1 + tabs.length) % tabs.length;
+      else if (event.key === "Home") next = 0;
+      else if (event.key === "End") next = tabs.length - 1;
+      if (next === null) return;
+      event.preventDefault();
+      tabs[next].focus();
+      openView(tabs[next].getAttribute("data-view-target"));
+    });
+  }
+
+  doc.addEventListener("click", (event) => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const target = event.target;
+    if (!target || typeof target.closest !== "function") return;
+
+    // "Choose the <Tool>" puts the tool in the booking form, so follow it to Book and Manage.
+    const button = target.closest("button");
+    if (button && button.closest("#tool-list") && /^Choose the /.test((button.textContent || "").trim())) {
+      showView("book");
+      setHash("loan");
+      win.requestAnimationFrame(() => {
+        scrollToAnchor("loan");
+        const select = doc.getElementById("book-roomId");
+        if (select && typeof select.focus === "function") select.focus({ preventScroll: true });
+      });
+      return;
+    }
+
+    const link = target.closest("a[href]");
+    if (!link || link.target === "_blank") return;
+    const href = link.getAttribute("href") || "";
+    const hashAt = href.indexOf("#");
+    if (hashAt < 0) return;
+    const page = href.slice(0, hashAt);
+    if (page && page !== "index.html" && page !== "./index.html" && page !== "./") return;
+    if (page && !/\/(index\.html)?$/.test(win.location.pathname) ) return;
+    const id = href.slice(hashAt + 1);
+    if (!VIEW_FOR_ANCHOR[id]) return;
+    event.preventDefault();
+    openAnchor(id, { updateHash: true });
+  });
+
+  // Focus moved into a hidden view (for example the assistant filling the booking form):
+  // show that view so the visitor can see what changed.
+  doc.addEventListener("focusin", (event) => {
+    const target = event.target;
+    if (!target || typeof target.closest !== "function") return;
+    const panel = target.closest(".view-panel[data-view]");
+    if (!panel || !panel.classList.contains("is-view-hidden")) return;
+    showView(panel.getAttribute("data-view"));
+  });
+
+  win.addEventListener("hashchange", fromHash);
+  win.addEventListener("popstate", fromHash);
+
+  if (main) main.setAttribute("data-views-ready", "true");
+  return { showView, openAnchor, get current() { return current; } };
 }
 
 if (typeof document !== "undefined" && typeof document.getElementById === "function"
