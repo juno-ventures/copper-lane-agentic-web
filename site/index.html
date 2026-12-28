@@ -13,21 +13,27 @@
     <script type="module" src="js/job-matcher-panel.js"></script>
   <script type="module" src="js/federation-panel.js"></script>
   <script type="module" src="js/studio-workshop.js"></script>
+    <noscript><style>.view-bar { display: none; }</style></noscript>
   </head>
   <body>
     <header>
       <a class="brand" href="index.html">Copper Lane <span>Tool Library</span></a>
       <nav aria-label="Main navigation">
-        <a href="#automation">Automation</a>
-        <a href="#tools">Tools</a>
-        <a href="#book-section">Book</a>
+        <a href="#automation" data-view-link="automation">Automation</a>
+        <a href="#tools" data-view-link="tools">Tools</a>
+        <a href="#book-section" data-view-link="book">Book</a>
         <a href="policies.html">Policies</a>
         <a href="#assistant">Ask us</a>
         <a href="inspector.html">Bridge Inspector</a>
       </nav>
     </header>
     <main>
-      <section class="intro studio-hero" aria-labelledby="welcome">
+      <div class="view-bar" role="tablist" aria-label="Library views">
+        <button type="button" class="view-tab" role="tab" id="view-tab-automation" data-view-target="automation" aria-controls="automation" aria-selected="true"><span class="view-tab-num">01</span> Automation</button>
+        <button type="button" class="view-tab" role="tab" id="view-tab-tools" data-view-target="tools" aria-controls="tools-chapter" aria-selected="false" tabindex="-1"><span class="view-tab-num">02</span> Tools &amp; Bench</button>
+        <button type="button" class="view-tab" role="tab" id="view-tab-book" data-view-target="book" aria-controls="book-section" aria-selected="false" tabindex="-1"><span class="view-tab-num">03</span> Book &amp; Manage</button>
+      </div>
+      <section class="intro studio-hero view-panel" data-view="automation" aria-labelledby="welcome">
         <div class="studio-hero-copy">
         <p class="eyebrow">8 Copper Lane · community tool library</p>
         <h1 id="welcome">Ask for the job, borrow the tool.</h1>
@@ -64,7 +70,7 @@
         </figure>
       </section>
 
-      <div id="automation" class="chapter-band">
+      <div id="automation" class="chapter-band view-panel" data-view="automation" role="tabpanel" aria-labelledby="view-tab-automation">
         <div class="chapter-head">
           <p class="chapter-kicker">01 · OPEN AGENTIC AUTOMATION</p>
           <p class="chapter-sub">Three things run live in this browser: a zero-key job matcher, a live HTTPS call to Copper Lane Repair Cafe, and a two-agent assistant with confirmation gates.</p>
@@ -155,7 +161,7 @@
         </section>
       </div>
 
-      <div id="tools-chapter" class="chapter-band">
+      <div id="tools-chapter" class="chapter-band view-panel" data-view="tools" role="tabpanel" aria-labelledby="view-tab-tools">
         <div class="chapter-head">
           <p class="chapter-kicker">02 · TOOLS AND SPECS</p>
           <p class="chapter-sub">The four tools on the shelf, with rates, and a blueprint bench where you can inspect each one pin by pin.</p>
@@ -199,7 +205,7 @@
         </section>
       </div>
 
-      <div id="book-section" class="chapter-band">
+      <div id="book-section" class="chapter-band view-panel" data-view="book" role="tabpanel" aria-labelledby="view-tab-book">
         <div class="chapter-head">
           <p class="chapter-kicker">03 · PRICE, BOOK AND MANAGE</p>
           <p class="chapter-sub">Price a loan, check which days are free, book it, or look up a loan you already have.</p>
@@ -358,7 +364,7 @@
         </section>
       </div>
 
-      <section id="around" aria-labelledby="around-heading">
+      <section id="around" class="view-panel" data-view="tools" aria-labelledby="around-heading">
         <h2 id="around-heading">Around Copper Lane</h2>
         <p id="tours-note">For help fixing something you borrowed, or learning to use a tool safely, we recommend our neighbors at
           <a href="https://juno-ventures.github.io/copper-lane-repair-cafe/">Copper Lane Repair Cafe</a> (555-0162).

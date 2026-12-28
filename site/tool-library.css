@@ -1139,3 +1139,67 @@ h1, h2, .studio-bench-dossier h3, .studio-ticket-tool {
   box-shadow: 0 0 0 3px var(--ok-bg);
 }
 .studio-hero .studio-cta { margin-top: 18px; }
+
+/* Three focused views: Automation, Tools and Bench, Book and Manage.
+   Inactive views are only hidden once the view script adds .has-view-tabs to body,
+   so without JavaScript every section stays visible in page order. Nothing is removed
+   from the DOM: hidden views keep their forms, tool cards and assistant hooks. */
+.view-bar {
+  display: flex;
+  gap: 4px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 0 22px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: 0 1px 0 rgba(27, 30, 33, .04);
+}
+.view-tab {
+  appearance: none;
+  border: 0;
+  border-radius: 9px;
+  margin: 0;
+  padding: 9px 16px;
+  background: transparent;
+  color: var(--ink-soft);
+  font: inherit;
+  font-size: .95rem;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.view-tab .view-tab-num {
+  margin-right: 6px;
+  font-family: var(--mono);
+  font-size: .74rem;
+  letter-spacing: .08em;
+  color: var(--copper-ink);
+}
+.view-tab:hover { background: var(--paper-deep); color: var(--ink); }
+.view-tab[aria-selected="true"] {
+  background: var(--ink);
+  color: #FFFDF9;
+  box-shadow: inset 0 -3px 0 var(--brand);
+}
+.view-tab[aria-selected="true"] .view-tab-num { color: #E8A27A; }
+.view-tab:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+body.has-view-tabs .view-panel.is-view-hidden { display: none; }
+body.has-view-tabs .view-panel[data-view="tools"]:not(.is-view-hidden),
+body.has-view-tabs .view-panel[data-view="book"]:not(.is-view-hidden) { margin-top: 6px; }
+body.has-view-tabs #around.view-panel { margin-top: 40px; }
+
+/* Header nav: copper underline marks the active view */
+header nav a[data-view-link] { position: relative; }
+header nav a[aria-current="page"] {
+  color: var(--ink);
+  background: var(--paper-deep);
+  box-shadow: inset 0 -3px 0 var(--brand);
+}
+@media (max-width: 560px) {
+  .view-bar { width: 100%; }
+  .view-tab { flex: 1 1 0; padding: 9px 6px; font-size: .86rem; white-space: normal; }
+  .view-tab .view-tab-num { display: block; margin: 0 0 2px; }
+}
