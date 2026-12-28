@@ -110,13 +110,13 @@ test("each tool card describes its own tool, and the ladder does not repeat the 
   assert.equal(new Set(specs).size, specs.length, "Two tool cards share the same spec line.");
 });
 
-test("the published assistant lists no localhost partner networks", async () => {
+test("the published assistant lists no localhost partner networks, only the live Repair Cafe peer", async () => {
   const network = await readFile(new URL("../copper_lane_tool_library.network.json", import.meta.url), "utf8");
   const manifest = JSON.parse(await readFile(new URL("../agent-manifest.json", import.meta.url), "utf8"));
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
   for (const [name, text] of [["network", network], ["manifest", JSON.stringify(manifest)], ["index.html", html]]) {
     assert.doesNotMatch(text, /localhost|\[::1\]|127\.0\.0\.1|marrow_point|little_oven/, `${name} still names a local demo partner.`);
   }
-  assert.deepEqual(manifest.allowed_peers, []);
+  assert.deepEqual(manifest.allowed_peers, ["https://juno-ventures.github.io"]);
   assert.doesNotMatch(html, /example\.com\/">/, "A partner link on the page points at an example domain.");
 });

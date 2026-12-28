@@ -24,11 +24,13 @@
     "mock": false,
     "byok_router": "https://api.otari.ai/api/v1"
   },
-  "allowed_peers": [],
+  "allowed_peers": [
+    "https://juno-ventures.github.io"
+  ],
   "peer_policy": {
     "mode": "closed",
     "deny_origins": [],
-    "note": "This site calls no partner sites, so no partner origins are allowed."
+    "note": "This site calls its partner site on https://juno-ventures.github.io after the visitor agrees."
   },
   "agent_mcp": {
     "protocol": "nsdeploy-agent-mcp/v1",

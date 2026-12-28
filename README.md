@@ -1,4 +1,4 @@
-# Copper Lane Tool Library — an open agentic website
+# Copper Lane Tool Library: an open agentic website
 
 Entry by **Juno Ventures** (GitHub: [juno-ventures](https://github.com/juno-ventures)) for the
 [Cognizant Open Agentic Web Challenge](https://cognizant-agenticweb.devpost.com/).
@@ -21,11 +21,24 @@ visitor's own LLM key (BYOK); the library pays for no model calls and stores no 
   dates it says whether that tool is free and what it costs. It is deterministic, so it works without an
   AI key. The same function backs the page form, the assistant's `website_match_job_to_tools` action, and a
   shared bridge action that partner agent sites (for example a repair cafe) can call.
+- **Phase 3: live two-site federation.** [Copper Lane Repair Cafe](https://juno-ventures.github.io/copper-lane-repair-cafe/)
+  is a second open agentic website, published from
+  [juno-ventures/copper-lane-repair-cafe](https://github.com/juno-ventures/copper-lane-repair-cafe).
+  A visitor describes a broken item, the cafe diagnoses it, then calls this library's live action bridge
+  over HTTPS to ask `match_job_to_tools` which tool fits and whether it is free. The library calls the
+  cafe's shared `diagnose_repair` action the same way. Both pages show every request and response in a
+  live trace, and neither needs an AI key. Each site lists the other as a partner in its network,
+  `allowed_peers` and `links.json`, so the assistants can also ask each other when a visitor adds a key.
+- **Phase 3: Agentic Bridge Inspector.** An open-source, zero-dependency tool for any Open Agentic Web
+  developer: [inspector.html](https://juno-ventures.github.io/copper-lane-agentic-web/inspector.html).
+  It checks a public agentic site's manifest, network, links and CORS, opens its action bridge, and calls
+  shared read actions live. Source and drop-in instructions: `tools/agentic-bridge-inspector/`.
 
 ## Layout
 
-- `site/` — the website (published to GitHub Pages).
-- `vendor/` — the challenge skill, conformance checker and docs from
+- `site/`: the website (published to GitHub Pages).
+- `tools/agentic-bridge-inspector/`: the reusable Bridge Inspector (also published as `site/inspector.html`).
+- `vendor/`: the challenge skill, conformance checker and docs from
   [cognizant-ai-labs/agentic-web](https://github.com/cognizant-ai-labs/agentic-web) (Apache-2.0), kept for offline checks.
 
 ## Run and check

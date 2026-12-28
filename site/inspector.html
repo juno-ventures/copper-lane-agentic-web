@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Agentic Bridge Inspector: check any public Open Agentic Web site and call its shared read actions live in the browser.">
+    <title>Agentic Bridge Inspector</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="inspector.css">
+    <script type="module" src="inspector-ui.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="./">Copper Lane <span>Tool Library</span></a>
+      <nav aria-label="Inspector navigation">
+        <a href="./">Tool Library</a>
+        <a href="https://juno-ventures.github.io/copper-lane-repair-cafe/">Repair Cafe</a>
+      </nav>
+    </header>
+    <main>
+      <section class="intro">
+        <p class="eyebrow">Open-source community tool, Apache-2.0</p>
+        <h1>Agentic Bridge Inspector</h1>
+        <p>Paste the URL of any public Open Agentic Web site. The inspector reads its <code>agent-manifest.json</code>, network file and <code>links.json</code>, opens its action bridge the way another agentic site does, and lists the actions it shares with this page. You can then call any shared read action live and see the request, the response and the latency.</p>
+        <p class="note">No key, account or install. It runs entirely in your browser, calls read actions only, and sends nothing anywhere except to the site you inspect.</p>
+        <form id="inspect-form">
+          <label for="site-url">Agentic website URL</label>
+          <div class="row">
+            <input id="site-url" type="url" placeholder="https://example.org/my-agentic-site/" required>
+            <button type="submit">Inspect</button>
+          </div>
+        </form>
+        <p class="presets">Try:
+          <button type="button" class="secondary" data-preset="library">Copper Lane Tool Library</button>
+          <button type="button" class="secondary" data-preset="cafe">Copper Lane Repair Cafe</button>
+        </p>
+        <p id="status" role="status" aria-live="polite"></p>
+      </section>
+
+      <div id="results" hidden>
+        <section aria-labelledby="summary-heading">
+          <h2 id="summary-heading">Site</h2>
+          <div id="summary"></div>
+        </section>
+        <section aria-labelledby="checks-heading">
+          <h2 id="checks-heading">Spec checks</h2>
+          <ul id="checks" class="checks"></ul>
+        </section>
+        <section aria-labelledby="actions-heading">
+          <h2 id="actions-heading">Shared bridge actions</h2>
+          <ul id="actions" class="actions"></ul>
+        </section>
+        <section aria-labelledby="trace-heading">
+          <h2 id="trace-heading">Live trace</h2>
+          <ol id="trace" class="trace"></ol>
+        </section>
+      </div>
+    </main>
+    <footer>
+      <p>Agentic Bridge Inspector by Juno Ventures. Source and docs: <a href="https://github.com/juno-ventures/copper-lane-agentic-web/tree/main/tools/agentic-bridge-inspector">tools/agentic-bridge-inspector</a>. Apache-2.0.</p>
+    </footer>
+  </body>
+</html>

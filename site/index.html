@@ -10,6 +10,7 @@
     <script type="module" src="js/app.js"></script>
     <script type="module" src="site.js"></script>
     <script type="module" src="js/job-matcher-panel.js"></script>
+  <script type="module" src="js/federation-panel.js"></script>
   </head>
   <body>
     <header>
@@ -19,7 +20,9 @@
         <a href="#availability">Book</a>
         <a href="#manage">Manage loan</a>
         <a href="policies.html">Policies</a>
+        <a href="#federation">Repair Cafe</a>
         <a href="#assistant">Ask us</a>
+        <a href="inspector.html">Bridge Inspector</a>
       </nav>
     </header>
     <main>
@@ -207,10 +210,44 @@
         </div>
       </section>
 
+
+      <section id="federation" aria-labelledby="federation-heading">
+        <h2 id="federation-heading">Live link with Copper Lane Repair Cafe</h2>
+        <p id="federation-note">Our partner,
+          <a id="repair-cafe-peer-link" href="https://juno-ventures.github.io/copper-lane-repair-cafe/">Copper Lane Repair Cafe</a>,
+          is a separate open agentic website. Type a broken item, and this page calls the repair cafe's live action bridge
+          over HTTPS to ask its shared <code>diagnose_repair</code> action what the item needs.
+          This works without an AI key. Every request and response is shown in the live trace.
+          The repair cafe can also call this library's bridge: try it
+          <a href="https://juno-ventures.github.io/copper-lane-repair-cafe/#federation">on the repair cafe site</a>.</p>
+        <form id="fed-form" novalidate>
+          <div class="field-row">
+            <div class="field fed-grow">
+              <label for="fed-item">A broken item or repair</label>
+              <input id="fed-item" type="text" maxlength="300" placeholder="my patio tiles are cracked">
+            </div>
+            <button type="submit" id="fed-run">Try live cross-site federation</button>
+          </div>
+        </form>
+        <p class="fed-examples">Examples:
+          <button type="button" class="fed-chip" data-fed-example="my patio tiles are cracked">cracked patio tiles</button>
+          <button type="button" class="fed-chip" data-fed-example="the gutters are blocked">blocked gutters</button>
+          <button type="button" class="fed-chip" data-fed-example="the floorboards are scratched">scratched floorboards</button>
+        </p>
+        <p id="fed-status" role="status" aria-live="polite"></p>
+        <div class="fed-layout">
+          <div id="fed-answer" class="fed-answer" aria-live="polite"></div>
+          <div>
+            <h3 class="fed-trace-heading">Live trace: tool library to repair cafe</h3>
+            <ol id="fed-trace" class="fed-trace"></ol>
+          </div>
+        </div>
+      </section>
+
       <section id="around" aria-labelledby="around-heading">
         <h2 id="around-heading">Around Copper Lane</h2>
         <p id="tours-note">For help fixing something you borrowed, or learning to use a tool safely, we recommend our neighbors at
-          Copper Lane Repair Cafe (555-0162).
+          <a href="https://juno-ventures.github.io/copper-lane-repair-cafe/">Copper Lane Repair Cafe</a> (555-0162).
           You can book a repair-cafe slot with them directly by phone.</p>
         <p id="food-note">For timber, fixings and other materials, we recommend our neighbors at
           Copper Lane Timber Yard (555-0188) on Ropewalk, who cut timber
@@ -223,7 +260,7 @@
     <footer>
       <p id="contact">Copper Lane Tool Library · 8 Copper Lane, Copper Lane · 555-0147 ·
         <a href="mailto:hello@example.com">hello@example.com</a></p>
-      <p id="phone-hours"><a href="policies.html">Library policies</a> · Phone lines open 8 am to 9 pm</p>
+      <p id="phone-hours"><a href="policies.html">Library policies</a> · <a href="inspector.html">Agentic Bridge Inspector</a> · <a href="https://juno-ventures.github.io/copper-lane-repair-cafe/">Copper Lane Repair Cafe</a> · Phone lines open 8 am to 9 pm</p>
     </footer>
   </body>
 </html>
