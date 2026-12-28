@@ -12,6 +12,7 @@
     <script type="module" src="site.js"></script>
     <script type="module" src="js/job-matcher-panel.js"></script>
   <script type="module" src="js/federation-panel.js"></script>
+  <script type="module" src="js/studio-workshop.js"></script>
   </head>
   <body>
     <header>
@@ -27,13 +28,35 @@
       </nav>
     </header>
     <main>
-      <section class="intro" aria-labelledby="welcome">
+      <section class="intro studio-hero" aria-labelledby="welcome">
+        <div class="studio-hero-copy">
         <p class="eyebrow">8 Copper Lane · community tool library</p>
         <h1 id="welcome">Ask for the job, borrow the tool.</h1>
         <p id="about">Copper Lane is a small, volunteer-run tool library two minutes' walk from the bus stop.
           Borrow a saw, a washer, a ladder or a sander for a few days, and bring it back clean.</p>
         <p id="demo-note" class="note">Demo site: loans are simulated and kept in this page until you refresh it. Confirmation codes are demo-only IDs made in page memory.
           Nothing is reserved or charged.</p>
+        <p class="studio-cta">
+          <a class="studio-btn" href="#job-matcher">Find a tool for my job</a>
+          <a class="studio-link" href="#assistant">Ask the assistant</a>
+          <a class="studio-link" href="inspector.html">Bridge Inspector</a>
+        </p>
+        </div>
+        <figure class="studio-hero-figure" id="studio-hero-figure" data-light="golden">
+          <div class="studio-hero-frame" id="studio-hero-frame">
+            <img id="studio-hero-photo" class="studio-hero-photo" src="img/copper-lane-bench-hero.jpg" width="1280" height="720"
+              alt="Sunlit workshop bench with a forest green cutting mat, a brushed steel saw blade, copper calipers and a brass square" decoding="async" fetchpriority="high">
+            <span class="studio-hero-light" aria-hidden="true"></span>
+            <span class="studio-hero-grain" aria-hidden="true"></span>
+            <figcaption class="studio-hero-caption"><span>Bench 01</span><span>Checked before every loan</span></figcaption>
+          </div>
+          <div class="studio-light-controls" role="group" aria-label="Workshop window light">
+            <span class="studio-light-label">Window light</span>
+            <button type="button" class="studio-light-pill" data-light-preset="morning" aria-pressed="false">Morning</button>
+            <button type="button" class="studio-light-pill" data-light-preset="noon" aria-pressed="false">Noon</button>
+            <button type="button" class="studio-light-pill" data-light-preset="golden" aria-pressed="true">Golden</button>
+          </div>
+        </figure>
       </section>
 
       <section id="tools" aria-labelledby="tools-heading">
@@ -42,6 +65,36 @@
           Friday and Saturdays cost a little more.</p>
         <div id="tool-list" class="tool-list"></div>
         <noscript><p>Please turn on JavaScript to see our tools and book, or call us on 555-0147.</p></noscript>
+      </section>
+
+      <section id="blueprint-bench" class="studio-bench" aria-labelledby="bench-heading">
+        <div class="studio-bench-head">
+          <p class="studio-kicker">Blueprint bench</p>
+          <h2 id="bench-heading">Inspect each tool, pin by pin</h2>
+          <p id="bench-note">Pick a tool, then tap pins 01 to 03 to see what comes in the case and how to handle it safely.</p>
+        </div>
+        <div class="studio-bench-tools" id="bench-tools" role="group" aria-label="Choose a tool to inspect"></div>
+        <div class="studio-bench-layout">
+          <div class="studio-bench-stage" id="bench-stage">
+            <span class="studio-bench-code" id="bench-code">CL-01</span>
+            <img id="bench-image" class="studio-bench-image" src="img/tool-wet-tile-saw.svg" width="640" height="360" alt="Wet Tile Saw illustration on the blueprint bench">
+            <div class="studio-bench-pins" id="bench-pins"></div>
+          </div>
+          <div class="studio-bench-dossier">
+            <div class="studio-pin-modes" role="group" aria-label="Pin detail">
+              <button type="button" class="studio-mode" id="bench-mode-specs" aria-pressed="true">Specs</button>
+              <button type="button" class="studio-mode" id="bench-mode-safety" aria-pressed="false">Safety notes</button>
+            </div>
+            <p class="studio-kicker" id="bench-pin-label">Pin 01</p>
+            <h3 id="bench-pin-title">Diamond blade and water tray</h3>
+            <p id="bench-pin-detail">Diamond blade and water tray included.</p>
+            <dl class="studio-spec-sheet" id="bench-specs"></dl>
+            <p class="studio-bench-case-label studio-kicker">In the case</p>
+            <ul class="studio-bench-case" id="bench-case"></ul>
+            <p class="studio-bench-handling note" id="bench-handling"></p>
+          </div>
+        </div>
+        <noscript><p>Turn on JavaScript to tap the inspection pins. Every tool, rate and inclusion is also listed under Tools and rates.</p></noscript>
       </section>
 
       <section id="job-matcher" aria-labelledby="job-heading">
@@ -75,6 +128,44 @@
           </div>
         </form>
         <ul id="job-results" class="results" aria-live="polite"></ul>
+      </section>
+
+      <section id="loan-calculator" class="studio-calc" aria-labelledby="calc-heading">
+        <div class="studio-calc-head">
+          <p class="studio-kicker">Monday to Sunday loan calculator</p>
+          <h2 id="calc-heading">Price a loan before you book</h2>
+          <p id="calc-note">Tap the days you want the tool. Friday and Saturday use the weekend rate. The estimate uses the same rates, extras,
+            inspection and cleaning fee and upkeep levy as the booking form. It is a demo estimate: nothing is reserved or charged.</p>
+        </div>
+        <div class="studio-calc-layout">
+          <div class="studio-calc-controls">
+            <div class="field-row studio-calc-picks">
+              <div class="field">
+                <label for="calc-tool">Tool</label>
+                <select id="calc-tool"></select>
+              </div>
+              <div class="field">
+                <label for="calc-users">Users</label>
+                <select id="calc-users">
+                  <option>1</option>
+                  <option selected>2</option>
+                  <option>3</option>
+                  <option>4</option>
+                </select>
+              </div>
+            </div>
+            <p class="studio-kicker" id="calc-days-label">Days to borrow</p>
+            <div class="studio-days" id="calc-days" role="group" aria-labelledby="calc-days-label"></div>
+            <p class="studio-kicker">Optional extras</p>
+            <div class="studio-extras" id="calc-extras"></div>
+          </div>
+          <div class="studio-calc-summary">
+            <div class="studio-calc-lines" id="calc-lines" aria-live="polite"></div>
+            <button type="button" id="calc-stamp" class="studio-stamp-btn">Stamp demo ticket</button>
+            <div class="studio-ticket" id="calc-ticket" hidden aria-live="polite"></div>
+          </div>
+        </div>
+        <noscript><p>Turn on JavaScript to use the loan calculator. You can still check availability and see a full quote in the booking form.</p></noscript>
       </section>
 
       <div class="loan-layout">
