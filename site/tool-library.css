@@ -1058,3 +1058,84 @@ h1, h2, .studio-bench-dossier h3, .studio-ticket-tool {
 @media (max-width: 560px) {
   .studio-cta { flex-wrap: wrap; }
 }
+
+/* Chapter bands: automation first, then tools, then booking */
+.chapter-band {
+  margin-top: 44px;
+  scroll-margin-top: 16px;
+}
+.chapter-head {
+  margin: 0 0 18px;
+  padding: 0 2px 14px;
+  border-bottom: 1px solid var(--line);
+}
+.chapter-kicker {
+  margin: 0 0 6px;
+  font-family: var(--mono);
+  font-size: .74rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--copper-ink);
+}
+.chapter-sub {
+  margin: 0;
+  max-width: 46rem;
+  color: var(--ink-soft);
+  font-size: 1.02rem;
+  line-height: 1.5;
+}
+.chapter-band > section,
+.chapter-band > .loan-layout {
+  margin-top: 22px;
+}
+.chapter-band > .chapter-head + section,
+.chapter-band > .chapter-head + .loan-layout {
+  margin-top: 0;
+}
+#automation > #job-matcher {
+  margin-top: 0;
+}
+#tools,
+#book-section,
+#automation,
+#tools-chapter {
+  scroll-margin-top: 16px;
+}
+
+/* Hero live status strip */
+.agentic-status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+}
+.agentic-status li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 4px 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 253, 249, .72);
+  color: var(--ink-soft);
+  font-family: var(--mono);
+  font-size: .72rem;
+  letter-spacing: .02em;
+  line-height: 1.3;
+}
+.agentic-status a {
+  color: var(--copper-ink);
+  text-decoration: none;
+}
+.agentic-status a:hover { text-decoration: underline; }
+.agentic-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #2F7D57;
+  box-shadow: 0 0 0 3px var(--ok-bg);
+}
+.studio-hero .studio-cta { margin-top: 18px; }
