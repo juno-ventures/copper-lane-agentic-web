@@ -96,3 +96,27 @@ test("the front agent can call the matcher", async () => {
   assert.ok(front.tools.includes("website_match_job_to_tools"));
   assert.ok(network.tools.some((t) => t.name === "website_match_job_to_tools"));
 });
+
+test("each tool card describes its own tool, and the ladder does not repeat the tile saw text", async () => {
+  const { GuesthouseData } = await import("../js/guesthouse-data.js");
+  const byName = new Map(GuesthouseData.ROOMS.map((tool) => [tool.name, tool]));
+  const ladder = byName.get("Extension Ladder");
+  const saw = byName.get("Wet Tile Saw");
+  assert.ok(ladder && saw);
+  assert.notEqual(ladder.beds, saw.beds, "The Extension Ladder card repeats the Wet Tile Saw text.");
+  assert.doesNotMatch(ladder.beds, /tile/i, "The Extension Ladder card talks about tiles.");
+  assert.match(ladder.beds, /gutter|roof|high|height/i);
+  const specs = GuesthouseData.ROOMS.map((tool) => tool.beds);
+  assert.equal(new Set(specs).size, specs.length, "Two tool cards share the same spec line.");
+});
+
+test("the published assistant lists no localhost partner networks", async () => {
+  const network = await readFile(new URL("../copper_lane_tool_library.network.json", import.meta.url), "utf8");
+  const manifest = JSON.parse(await readFile(new URL("../agent-manifest.json", import.meta.url), "utf8"));
+  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  for (const [name, text] of [["network", network], ["manifest", JSON.stringify(manifest)], ["index.html", html]]) {
+    assert.doesNotMatch(text, /localhost|\[::1\]|127\.0\.0\.1|marrow_point|little_oven/, `${name} still names a local demo partner.`);
+  }
+  assert.deepEqual(manifest.allowed_peers, []);
+  assert.doesNotMatch(html, /example\.com\/">/, "A partner link on the page points at an example domain.");
+});

@@ -32,7 +32,7 @@ export class GuesthouseData {
     {
       id: "garden",
       name: "Extension Ladder",
-      beds: "Cuts tiles up to 600 mm",
+      beds: "For gutters, roofs and high walls",
       maxGuests: 2,
       nightlyRate: 13500,
       weekendRate: 16000,

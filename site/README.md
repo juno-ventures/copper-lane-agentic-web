@@ -5,11 +5,10 @@ site has tools, an availability search, a loan form and "Manage my loan",
 plus a page of library policies. The assistant runs in the visitor's browser,
 uses the visitor's own LLM API key, answers from the site's real data and calls
 the site's own functions to search, price, fill in the loan form, book and
-cancel. It can also ask the Copper Lane Repair Cafe assistant about repairs and tool training
-and the Copper Lane Timber Yard assistant about timber and materials, and other agent sites can call
+cancel. Other agent sites can call
 its network (see "Linked sites"). It uses plain
 HTML, CSS and JavaScript modules with no dependencies or build step. It was
-made from `examples/tool library` with the agentify-website skill.
+made from the challenge's agentified example with the agentify-website skill.
 
 From the repository root, run:
 
@@ -24,7 +23,7 @@ don't run JavaScript modules from `file://` pages.
 
 ## Try it
 
-1. Browse the four tools: beds, user limits, rates, amenities, access and safety briefing.
+1. Browse the four tools: key specs, user limits, rates, amenities, access and safety briefing.
 2. Under **Check availability**, choose pick-up and return dates and the
    number of users, then select **Search tools** to see the free tools and
    what each loan costs.
@@ -48,66 +47,39 @@ don't run JavaScript modules from `file://` pages.
    key until it is closed.
 
 Other users' loans fill some days over the next 60 days. To try
-**Manage my loan** without loan first, use code `TW-7KQ2` and last name
+**Manage my loan** without booking first, use code `TW-7KQ2` and last name
 `Pell`. That loan starts today, so cancelling it costs the full tool charge.
 
 [policies.html](policies.html) covers pick-up and return times, length of
 loan, the cancellation policy, fees and payment, safety briefing, quiet hours, children
 and accessibility.
 
-Prices are in USD. Loans loan in page memory: refreshing the page clears new
+Prices are in USD. Loans are kept in page memory: refreshing the page clears new
 loans and cancellations and restores the existing ones. No payment is
 collected and nothing is booked. The assistant sends your messages and the page
 data it reads to the LLM provider you choose.
 
 ## Linked sites
 
-The assistant can ask two partner sites' assistants:
+This site calls no partner sites. The published assistant lists no partner
+networks, so the assistant panel shows only this site's own assistant, and
+`allowed_peers` in `agent-manifest.json` is empty.
 
-- Copper Lane Repair Cafe, about repair-cafe slots and tool training,
-  at the network URL `http://localhost:8081/marrow_point_harbor_tours`;
-- Copper Lane Timber Yard, about timber and materials, at the network URL
-  `http://[::1]:8083/little_oven_pizza`.
-
-To try them, serve both from the repository root, each in its own terminal:
-
-```shell
-node skills/agentify-website/scripts/serve_site.mjs examples/harbor_tours_agentified --port 8081 --open-as localhost
-node skills/agentify-website/scripts/serve_site.mjs examples/marrow_point_pizza_agentified --host ::1 --port 8083
-```
-
-Open the repair-cafe site at http://localhost:8081/ and the timber-yard site at
-http://[::1]:8083/. The three sites use three host names on purpose:
-`127.0.0.1`, `localhost` and `[::1]`. On these hosts, the runtime keeps saved
-keys in a cookie for the host name, on every port. On a shared host name, a
-partner would get that cookie, key included.
-
-Then ask this site's assistant about a repair-cafe slot or timber. Before anything is
-sent, a card shows the partner's name, its host and the first 140 characters of
-the request, and asks you to agree. Treat the request as sent to the partner:
-its assistant reads it. This site's rules tell the assistant to give exact
-dates and numbers of people, and never to put in names, emails, phone numbers or
-loan codes. The runtime does not filter the request, so check it on the card.
-**Always allow** skips the card, and that check, for that partner until you
-reload the page. After you agree, the partner's network runs in this browser,
-on your key and router, and costs more than the card's token estimate. It gets
-only the actions the partner's site shares with this one: the repair-cafe site's
-departures and prices and a loan, and the timber-yard site's menu and opening hours
-and an order. Each runs the partner's own code on the partner's address: a read
-in a hidden frame, a loan or order in the partner's own window. For those,
-the chat first asks you to open that window. There you check the trip or the
-timber and type your own details. This chat gets back only the reservation code
-or order number and what was booked, not your details. The demo sites have no
-server, so the loan lives only in that window. If you decline, nothing is
-sent to the partner, and the assistant should say so and give the partner's link
-from this page. It should do the same when the partner is not running.
+The challenge's example linked two demo partners served on the developer's own
+computer (`localhost` and `[::1]`). Those are not published anywhere, so they
+were removed rather than shown to visitors as partners that cannot be reached.
+To link a real public partner later, add its https network URL to the front
+agent's tools and to `link_labels` in `copper_lane_tool_library.hocon`, add its
+origin to `allowed_peers`, and rebuild the network (see "Tests").
 
 Other agent sites can call this network at
-`http://127.0.0.1:8080/copper_lane_tool_library`. It then runs in their
-visitor's browser with the reads this site shares with the repair-cafe site and the
-timber-yard site in `bridge/bridge-actions.js`: the tools and terms, the house
-policies, the free tools for a loan and its price. Loans loan on this page.
-Their visitor also gets a card for each partner this network asks.
+`https://juno-ventures.github.io/copper-lane-agentic-web/copper_lane_tool_library`
+(or `http://127.0.0.1:8080/copper_lane_tool_library` locally). It then runs in
+their visitor's browser with the reads this site shares in
+`bridge/bridge-actions.js`: the tools and terms, the library policies, the free
+tools for a loan and its price, and the job-to-tool matcher. These reads show
+only public facts, so the bridge shares them with any agentic site. Loans are
+made on this page.
 
 ## Tests
 
@@ -131,8 +103,8 @@ skill's `references/bundle_and_hosting.md` for `get_library_state`:
 
 ## Hosting
 
-See the [Copper Lane deployment guide](../marrow_point_deployment.md) to publish
-the three agentified sites on separate HTTPS subdomains.
+The site is published to GitHub Pages from the `gh-pages` branch, which holds
+the contents of `site/`: https://juno-ventures.github.io/copper-lane-agentic-web/
 
 ## Files
 
@@ -146,18 +118,19 @@ the three agentified sites on separate HTTPS subdomains.
 - `favicon.svg`: the site icon, also shown before the site's name and the
   assistant's replies.
 - `js/app.js`: starts the page and keeps it as `App.page`.
-- `js/loan-page.js`: renders the page, connects its forms and buttons to the
+- `js/job-matcher.js` and `js/job-matcher-panel.js`: the job-to-tool matcher and its form on the home page.
+- `js/booking-page.js`: renders the page, connects its forms and buttons to the
   operations, and gives the assistant the same operations.
-- `js/loan-facts.js`: tools, prices and loans as plain JSON, with the
+- `js/booking-facts.js`: tools, prices and loans as plain JSON, with the
   words, dates and amounts the page shows.
 - `js/house-policies.js`: reads the policies from `policies.html` for the
   assistant.
 - `js/reservation-book.js`: the loans in memory and the loan operations.
-- `js/loan-rules.js`: the loan rules and their messages.
+- `js/stay-rules.js`: the loan rules and their messages.
 - `js/price-calculator.js`: itemized prices.
 - `js/calendar.js`: date helpers, including the one place the site reads
   today's date.
-- `js/tool library-data.js`: tools, extras, fees, cancellation tiers and existing
+- `js/guesthouse-data.js`: tools, extras, fees, cancellation tiers and existing
   loans.
 - `site.js`: boots the assistant and shows its confirmation dialog.
 - `chat-follow.js`: keeps the newest chat message in view. The chat grows with the
@@ -175,7 +148,7 @@ the three agentified sites on separate HTTPS subdomains.
 - `runtime/`: the browser runtime, copied unchanged from the skill.
 - `tests/`: Node tests with a DOM stand-in and a scripted model.
 
-`GuesthouseData` holds the tools (id, name, beds, maximum users, nightly and
+`GuesthouseData` holds the tools (id, name, a short spec line in `beds`, maximum users, nightly and
 weekend rates in integer cents, amenities, accessibility and whether dogs are
 allowed), the extras, the inspection and cleaning fee, the upkeep levy, the loan limits, the
 arrival times users can choose, the cancellation tiers and the existing
