@@ -24,6 +24,10 @@ A community tool library website whose in-browser assistant, and other agentic s
   - submission-assets/03-job-matcher.png: "Which tool for my job?" with "lay patio tiles", 12 to 14 Jan 2027, 2 users, returning the Wet Tile Saw, free for those dates
   - submission-assets/04-assistant.png: the in-page assistant and the BYOK "AI model settings" panel
   - submission-assets/05-agent-manifest.png: the public agent-manifest.json
+  - submission-assets/07-repair-cafe-home.png: Copper Lane Repair Cafe home page and the start of "What does my broken item need?"
+  - submission-assets/08-repair-cafe-federation.png: the repair cafe diagnosis, the library's live answer (Wet Tile Saw), and the live trace of the cross-site bridge calls
+  - submission-assets/09-library-federation.png: the library calling the repair cafe's diagnose_repair action, with its live trace
+  - submission-assets/10-bridge-inspector.png: the Agentic Bridge Inspector listing the repair cafe's shared bridge actions
 
 ## Inspiration
 Community tool libraries and repair cafes lend expensive tools, but visitors rarely know the tool's name. They know the job: lay patio tiles, clean the driveway, clear the gutters, sand the floorboards. Volunteers answer the same "what do I need for...?" questions again and again, and neighbouring services such as a repair cafe get asked too. The Open Agentic Web lets a small site answer those questions itself, and lets neighbouring agentic sites ask it directly, without the library paying for a model or holding anyone's key.
