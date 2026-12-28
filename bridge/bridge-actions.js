@@ -124,7 +124,7 @@ class BridgeActions {
   static readStateAction() {
     return {
       name: "get_library_state",
-      description: "Read the tools (beds, user limit, rates, amenities, access, safety briefing), extras, fees, loan limits, arrival times, cancellation fees, today's date and the home page's facts (contact, payment, changing a loan, tours, getting here, demo note). It does not show which tools are free. Work out dates from today's date here.",
+      description: "Read the tools (key specs, user limit, rates, amenities, access, safety briefing), extras, fees, loan limits, arrival times, cancellation fees, today's date and the home page's facts (contact, payment, changing a loan, tours, getting here, demo note). It does not show which tools are free. Work out dates from today's date here.",
       effect: "read",
       availability: "bridge",
       callerOrigins: BridgeActions.CALLERS,
@@ -157,7 +157,7 @@ class BridgeActions {
   static readPoliciesAction() {
     return {
       name: "get_library_policies",
-      description: "Read the library policies page: pick-up and return, length of loan, cancellation and changes, fees and payment, safety briefing, quiet hours, children and who counts as a user, and accessibility. Returns each section's text, table rows and links. When children come, call it with your first read: it says who counts as a user.",
+      description: "Read the library policies page: pick-up and return, length of loan, cancellation and changes, fees and payment, safety briefing, returns and condition, who can borrow and who counts as a user, and accessibility. Returns each section's text, table rows and links. When children come, call it with your first read: it says who counts as a user.",
       effect: "read",
       availability: "bridge",
       callerOrigins: BridgeActions.CALLERS,

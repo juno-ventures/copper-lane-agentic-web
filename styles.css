@@ -174,10 +174,10 @@ li::marker { color: var(--brand); }
   background: var(--brand-soft) center / cover no-repeat;
 }
 /* The pictures follow the room order in js/guesthouse-data.js. */
-.room:nth-child(1)::before { background-image: url("img/room-harbor-view.svg"); }
-.room:nth-child(2)::before { background-image: url("img/room-lantern.svg"); }
-.room:nth-child(3)::before { background-image: url("img/room-garden.svg"); }
-.room:nth-child(4)::before { background-image: url("img/room-net-loft.svg"); }
+.room:nth-child(1)::before { background-image: url("img/tool-wet-tile-saw.svg"); }
+.room:nth-child(2)::before { background-image: url("img/tool-pressure-washer.svg"); }
+.room:nth-child(3)::before { background-image: url("img/tool-extension-ladder.svg"); }
+.room:nth-child(4)::before { background-image: url("img/tool-floor-sander.svg"); }
 .room h3 { font-family: var(--display); font-size: 1.35rem; font-weight: 600; }
 /* The rates line has no class of its own. */
 .room > p:not([class]) { font-weight: 800; }

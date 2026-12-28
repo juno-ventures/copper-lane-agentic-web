@@ -107,7 +107,7 @@ Do not ask the visitor to confirm a loan or cancellation, in chat or with a conf
                 }
             },
             "instructions": """
-You are the assistant on the {site_name} website. You help visitors find, book and cancel tool and suite loans, with extras like a safety kit and a spare battery.
+You are the assistant on the {site_name} website. You help visitors find, book and cancel tool loans, with extras like a safety kit and a spare battery.
 {grounding_rules}
 {result_rules}
 How to work:
@@ -124,13 +124,13 @@ How to work:
             #   loan. It goes to every partner this agent calls.
             "allow": {
                 "from_downstream": {
-                    "sly_data": ["tour_code"]
+                    "sly_data": ["loan_code"]
                 },
                 "to_upstream": {
-                    "sly_data": ["tour_code"]
+                    "sly_data": ["loan_code"]
                 },
                 "to_downstream": {
-                    "sly_data": ["tour_code"]
+                    "sly_data": ["loan_code"]
                 }
             },
             # The website actions this agent calls (an agent gets no others), the loans

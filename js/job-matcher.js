@@ -19,32 +19,64 @@ export class JobMatcher {
     {
       id: "lay-tiles",
       job: "Cutting or laying tiles",
-      keywords: ["tile", "tiles", "tiling", "patio tile", "porcelain", "ceramic", "mosaic", "splashback"],
+      keywords: ["tile", "tiles", "tiling", "patio tile", "porcelain", "ceramic", "mosaic", "splashback", "grout", "regrout", "terracotta tile", "slate tile"],
       toolIds: ["harbor-view"],
       tip: "Measure the tiles first: the wet tile saw cuts tiles up to 600 mm. It weighs 22 kg, so bring a helper.",
     },
     {
       id: "clean-outdoors",
       job: "Cleaning a patio, driveway, deck or outside wall",
-      keywords: ["pressure wash", "pressure washer", "jet wash", "patio clean", "clean the patio", "driveway", "deck", "moss", "algae", "wash the", "power wash"],
+      keywords: ["pressure wash", "pressure washer", "jet wash", "patio clean", "clean the patio", "driveway", "deck", "decking", "moss", "algae", "wash the", "power wash", "paving", "patio slabs", "grime"],
       toolIds: ["lantern"],
       tip: "You need an outdoor tap and a power socket within 10 m. The patio cleaner nozzle is included.",
     },
     {
       id: "work-at-height",
       job: "Reaching gutters, roofs, high walls or ceilings",
-      keywords: ["gutter", "gutters", "roof", "ladder", "high wall", "ceiling", "height", "fascia", "paint the outside", "tree", "hedge", "light bulb"],
+      keywords: ["gutter", "gutters", "roof", "roofing", "ladder", "high wall", "ceiling", "fascia", "paint the outside", "tree", "hedge", "light bulb", "chimney", "downpipe", "loft hatch"],
       toolIds: ["garden"],
       tip: "The stabiliser bar, tool tray and stand-off come with the ladder. Have someone hold it at the bottom.",
     },
     {
       id: "sand-floor",
       job: "Sanding or refinishing a wooden floor",
-      keywords: ["sand", "sanding", "sander", "floorboard", "floorboards", "wooden floor", "wood floor", "refinish", "parquet", "varnish", "floor"],
+      keywords: ["sand", "sanding", "sander", "floorboard", "floorboards", "wooden floor", "wood floor", "hardwood", "hard wood", "refinish", "parquet", "varnish", "floor", "laminate", "scratched floor"],
       toolIds: ["net-loft"],
       tip: "The sander weighs 45 kg; we help you load it at the counter. Ear defenders and spare belts are included.",
     },
   ];
+
+  /**
+   * Edit distance between two words, capped for speed. Used only for typo tolerance.
+   */
+  static distance(a, b) {
+    const prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+    for (let i = 1; i <= a.length; i++) {
+      let diag = prev[0];
+      prev[0] = i;
+      for (let j = 1; j <= b.length; j++) {
+        const tmp = prev[j];
+        prev[j] = Math.min(prev[j] + 1, prev[j - 1] + 1, diag + (a[i - 1] === b[j - 1] ? 0 : 1));
+        diag = tmp;
+      }
+    }
+    return prev[b.length];
+  }
+
+  /**
+   * Whether a typed word is a near miss for a keyword of one word, such as "florboards"
+   * for "floorboards". Short words are never fuzzy matched, so "sand" does not find "send".
+   */
+  static nearMiss(word, keyword) {
+    if (keyword.includes(" ") || keyword.length < 5 || word.length < 4) {
+      return false;
+    }
+    const allowed = keyword.length >= 8 ? 2 : 1;
+    if (Math.abs(word.length - keyword.length) > allowed) {
+      return false;
+    }
+    return JobMatcher.distance(word, keyword) <= allowed;
+  }
 
   /**
    * Longest job description accepted, in characters.
@@ -99,6 +131,14 @@ export class JobMatcher {
         // Match the start of a word, so "tile" also finds "tiles" and "tiling" does not find "textile".
         if (text.includes(needle)) {
           score += keyword.includes(" ") ? 2 : 1;
+          words.push(keyword);
+          continue;
+        }
+        // Typo tolerance: a misspelt word still counts, with a lower score than an exact word.
+        const key = keyword.toLowerCase().trim();
+        const typed = text.trim().split(" ");
+        if (typed.some((word) => JobMatcher.nearMiss(word, key))) {
+          score += 0.5;
           words.push(keyword);
         }
       }
@@ -156,7 +196,11 @@ export class JobMatcher {
       result.guests = availability.guests;
     }
     if (matches.length === 0) {
-      result.note = "No tool in the library matches that job. The library lends a wet tile saw, a pressure washer, an extension ladder and a floor sander.";
+      result.note = "No tool in the library matches that job. Try describing it with one of these: tiles or grout (wet tile saw), a dirty driveway, deck or patio (pressure washer), gutters or a roof (extension ladder), or a scratched hardwood or parquet floor (floor sander).";
+      result.suggestions = JobMatcher.JOBS.map((entry) => ({
+        job: entry.job,
+        tools: entry.toolIds.map((id) => GuesthouseData.findById(GuesthouseData.ROOMS, id)?.name || id),
+      }));
     }
     return result;
   }

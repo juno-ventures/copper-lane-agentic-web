@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 225" role="img" aria-labelledby="ld-t">
+  <title id="ld-t">Extension ladder with stabiliser bar, leaning for gutter work</title>
+  <defs>
+    <pattern id="ld-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M20 0H0v20" fill="none" stroke="#1B1E21" stroke-opacity=".07" stroke-width="1"/>
+    </pattern>
+    <pattern id="ld-major" width="100" height="100" patternUnits="userSpaceOnUse">
+      <path d="M100 0H0v100" fill="none" stroke="#1B1E21" stroke-opacity=".09" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="400" height="225" fill="#F3ECE0"/>
+  <rect width="400" height="225" fill="url(#ld-grid)"/>
+  <rect width="400" height="225" fill="url(#ld-major)"/>
+  <path d="M14 14h14M14 14v14M386 14h-14M386 14v14M14 211h14M14 211v-14M386 211h-14M386 211v-14" stroke="#B85A2B" stroke-opacity=".55" stroke-width="1.5" fill="none"/>
+  <ellipse cx="200" cy="196" rx="150" ry="9" fill="#1B1E21" opacity=".10"/>
+  <path d="M40 190h320" stroke="#1B1E21" stroke-opacity=".35" stroke-width="1.5"/>
+  <!-- wall hint -->
+  <path d="M300 20v170" stroke="#1B1E21" stroke-opacity=".18" stroke-width="2" stroke-dasharray="6 6"/>
+  <path d="M286 26h40" stroke="#1B1E21" stroke-opacity=".25" stroke-width="4" stroke-linecap="round"/>
+  <!-- base section rails -->
+  <g stroke="#1B1E21" stroke-width="2.5" stroke-linejoin="round">
+    <path d="M118 190L196 30l12 6L130 196z" fill="#D19A3E"/>
+    <path d="M176 196L254 36l12 6L188 202z" fill="#D19A3E"/>
+  </g>
+  <!-- fly section rails, offset -->
+  <g stroke="#1B1E21" stroke-width="2.5" stroke-linejoin="round">
+    <path d="M176 96L214 18l11 5-38 78z" fill="#E2B45C"/>
+    <path d="M232 102L270 24l11 5-38 78z" fill="#E2B45C"/>
+  </g>
+  <!-- rungs base -->
+  <g stroke="#1B1E21" stroke-width="2" >
+    <path d="M126 176l60 6-2 7-60-6z" fill="#F7F3EC"/>
+    <path d="M137 154l60 6-2 7-60-6z" fill="#F7F3EC"/>
+    <path d="M148 132l60 6-2 7-60-6z" fill="#F7F3EC"/>
+    <path d="M159 110l60 6-2 7-60-6z" fill="#F7F3EC"/>
+    <path d="M181 66l60 6-2 7-60-6z" fill="#F7F3EC"/>
+    <path d="M192 44l60 6-2 7-60-6z" fill="#F7F3EC"/>
+  </g>
+  <!-- overlap rungs -->
+  <g stroke="#1B1E21" stroke-width="2">
+    <path d="M170 88l60 6-2 7-60-6z" fill="#FFFDF9"/>
+  </g>
+  <!-- rung locks -->
+  <rect x="168" y="92" width="12" height="10" rx="2" fill="#B85A2B" stroke="#1B1E21" stroke-width="2"/>
+  <rect x="226" y="98" width="12" height="10" rx="2" fill="#B85A2B" stroke="#1B1E21" stroke-width="2"/>
+  <!-- rope and pulley -->
+  <path d="M236 100c-8 30-4 60-14 92" fill="none" stroke="#8A6A3E" stroke-width="2" stroke-dasharray="3 2"/>
+  <circle cx="236" cy="98" r="4" fill="#C9CDD1" stroke="#1B1E21" stroke-width="1.5"/>
+  <!-- stabiliser bar at top -->
+  <path d="M206 26l76 8" stroke="#1B1E21" stroke-width="7" stroke-linecap="round"/>
+  <path d="M206 26l76 8" stroke="#B85A2B" stroke-width="3.5" stroke-linecap="round"/>
+  <rect x="196" y="18" width="12" height="14" rx="3" fill="#3A3F44" stroke="#1B1E21" stroke-width="2"/>
+  <rect x="278" y="27" width="12" height="14" rx="3" fill="#3A3F44" stroke="#1B1E21" stroke-width="2"/>
+  <!-- feet -->
+  <path d="M112 190h24l-2 8h-26z" fill="#3A3F44" stroke="#1B1E21" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M170 196h24l-2 8h-26z" fill="#3A3F44" stroke="#1B1E21" stroke-width="2" stroke-linejoin="round"/>
+  <!-- tool tray -->
+  <path d="M150 124l52 5-3 12-52-5z" fill="#B85A2B" stroke="#1B1E21" stroke-width="2" stroke-linejoin="round"/>
+</svg>

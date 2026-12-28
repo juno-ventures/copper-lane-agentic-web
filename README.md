@@ -13,7 +13,7 @@ made from the challenge's agentified example with the agentify-website skill.
 From the repository root, run:
 
 ```shell
-node skills/agentify-website/scripts/serve_site.mjs site --port 8080
+node vendor/skills/agentify-website/scripts/serve_site.mjs site --port 8080
 ```
 
 Open http://127.0.0.1:8080/, the address it prints. The skill's server sends
@@ -51,19 +51,28 @@ Other users' loans fill some days over the next 60 days. To try
 `Pell`. That loan starts today, so cancelling it costs the full tool charge.
 
 [policies.html](policies.html) covers pick-up and return times, length of
-loan, the cancellation policy, fees and payment, safety briefing, quiet hours, children
+loan, the cancellation policy, fees and payment, safety briefing, returns and condition, who can borrow
 and accessibility.
 
 Prices are in USD. Loans are kept in page memory: refreshing the page clears new
 loans and cancellations and restores the existing ones. No payment is
-collected and nothing is booked. The assistant sends your messages and the page
+collected and nothing is booked. Confirmation codes are demo-only IDs made in page
+memory with `Math.random`; they are not secrets.
+
+Saved AI keys: this site is served from the shared `juno-ventures.github.io`
+origin, and a saved key lives in that origin's browser storage, which other project
+pages on the same origin can read. Use a key with a low spending limit, and delete
+the saved setup when you are done. The job matcher, booking and live federation
+need no key at all. The assistant sends your messages and the page
 data it reads to the LLM provider you choose.
 
 ## Linked sites
 
-This site calls no partner sites. The published assistant lists no partner
-networks, so the assistant panel shows only this site's own assistant, and
-`allowed_peers` in `agent-manifest.json` is empty.
+The partner site is [Copper Lane Repair Cafe](https://juno-ventures.github.io/copper-lane-repair-cafe/),
+a separate open agentic website. Both pages call each other's live action bridge
+over HTTPS, and each site names the other in its network, `allowed_peers` and
+`links.json`. The assistant asks the visitor on a consent card before it contacts
+the partner.
 
 The challenge's example linked two demo partners served on the developer's own
 computer (`localhost` and `[::1]`). Those are not published anywhere, so they
@@ -114,7 +123,9 @@ the contents of `site/`: https://juno-ventures.github.io/copper-lane-agentic-web
 - `styles.css`: shared responsive styles, with the assistant's styles at the
   end. They load nothing from other servers.
 - `fonts/`: the Fredoka and Nunito fonts, with their SIL Open Font License files.
-- `img/`: the pictures on the tool cards.
+- `img/`: the four tool illustrations (`tool-wet-tile-saw.svg`, `tool-pressure-washer.svg`, `tool-extension-ladder.svg`, `tool-floor-sander.svg`).
+- `tool-library.css`: the workshop design, loaded after `styles.css`.
+- `inspector.html`, `inspector.css`, `inspector-workbench.css`: the Agentic Bridge Inspector and its developer workbench design.
 - `favicon.svg`: the site icon, also shown before the site's name and the
   assistant's replies.
 - `js/app.js`: starts the page and keeps it as `App.page`.
